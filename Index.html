@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pet Finder Joiner</title>
+</head>
+<body style="text-align:center; font-family:Arial; margin-top:50px;">
+  <h1>Pet Finder Server Joiner</h1>
+  <p id="status">Looking for a server to join...</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const placeId = params.get("placeId");
+    const gameInstanceId = params.get("gameInstanceId");
+
+    if (placeId && gameInstanceId) {
+      document.getElementById("status").innerText = "Joining server now...";
+      window.location.href = `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${gameInstanceId}`;
+    } else if (placeId) {
+      document.getElementById("status").innerText = "Game instance not specified; joining game place...";
+      window.location.href = `roblox://placeID=${placeId}`;
+    } else {
+      document.getElementById("status").innerText = "No placeId found in URL. Please provide placeId and optionally gameInstanceId.";
+    }
+  </script>
+
+  <noscript>
+    <p>Please enable JavaScript to join automatically.</p>
+  </noscript>
+</body>
+</html>
